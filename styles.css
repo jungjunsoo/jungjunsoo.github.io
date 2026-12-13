@@ -4,3 +4,6 @@
 
 /* Pet community detail: show the full-resolution screenshot at a readable size. */
 .pet-product-screens{display:grid;gap:18px}.screen-preview.pet-screen-full{display:block;width:100%;max-width:900px;margin:0 auto;padding:clamp(10px,2vw,20px)}.pet-screen-full>a{display:block;width:100%;max-width:858px;margin:0 auto;cursor:zoom-in}.screen-preview.pet-screen-full .detail-shot{display:block;width:100%;max-width:858px;height:auto;object-fit:contain;margin:0;border:0;border-radius:5px}
+
+/* Reinforcement learning project: original game map */
+.rl-map-card{width:100%;max-width:440px;margin:auto}.rl-map-card img{display:block;width:100%;height:auto;border-radius:8px;object-fit:contain}.screen-preview.rl-map-detail{display:block;width:100%;max-width:760px;margin:18px auto 0;padding:clamp(10px,2vw,20px)}.rl-map-detail>a{display:block;width:100%;max-width:691px;margin:auto;cursor:zoom-in}.screen-preview.rl-map-detail img{display:block;width:100%;height:auto;max-width:691px;margin:0;border:0;border-radius:6px;object-fit:contain}
