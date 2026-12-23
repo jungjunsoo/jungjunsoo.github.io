@@ -1,0 +1,71 @@
+<!doctype html><html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="한국어 자기소개서에서 지원자 본인의 이름과 학교만 가리는 자연어처리 프로젝트와 생성형 AI 활용 및 오류 분석 기록">
+<title>BlindBench | 정준수</title>
+<link rel="icon" href="portfolio-assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=blog-layout-1">
+<script>(function(){if(new URLSearchParams(location.search).get('embed')==='1'){document.documentElement.classList.add('embedded-project');}else{location.replace('index.html#blindbench');}})();</script>
+<link rel="stylesheet" href="desktop.css?v=1">
+
+<link rel="stylesheet" href="projects.css?v=1"></head>
+<body id="page-top">
+<header class="header"><div class="nav wrap"><a class="brand" href="index.html" target="_top">Home</a><nav id="nav-links" aria-label="주 메뉴"><a href="index.html#about">About</a><a href="index.html#projects" target="_top">Projects</a><a href="index.html#skills">Skills</a><a href="index.html#journey">Journey</a><a href="https://github.com/jungjunsoo" target="_blank" rel="noopener noreferrer">GitHub</a></nav></div></header>
+<main class="wrap" id="top">
+  <section class="detail-hero">
+    <a class="back" href="index.html#projects" target="_top">← 포트폴리오로 돌아가기</a>
+    <p class="eyebrow"><span class="status done">개발완료</span> CASE STUDY / 03 · 2026년 2학기 · 자연어처리</p>
+    <h1>BlindBench</h1>
+    <p class="lead">한국어 자기소개서에서 지원자 본인의 이름과 출신·재학 학교만 찾아 가리는 과제입니다. 같은 학교 이름도 문장에 따라 가려야 할 때와 남겨야 할 때가 있습니다.</p>
+    <div class="tags"><span>Python</span><span>scikit-learn</span><span>Logistic Regression</span></div>
+  </section>
+  <section class="detail-section">
+    <p class="eyebrow">01 / MY ROLE</p>
+    <h2>생성형 AI 활용과 제가 맡은 일</h2>
+    <p>개선 아이디어를 탐색하고 학습·예측 코드를 작성하거나 디버깅하는 등 개발 과정 전반에서 <strong>ChatGPT와 Codex를 적극적으로 활용했습니다.</strong></p>
+    <p>저는 모델의 버전별 예측을 비교하고, 가려야 할 정보를 놓친 경우와 남겨야 할 표현을 가린 경우를 나누어 살폈습니다. 어떤 변경이 실제로 도움이 됐는지 판단하기 위해 정밀도와 재현율을 함께 확인했습니다.</p>
+    <p>실제 예측에는 로지스틱 회귀를 사용했습니다. 이름과 학교명 후보 주변에 ‘졸업’, ‘연구팀’ 같은 단서가 있는지, 후보와 얼마나 떨어져 있는지, 문장 경계를 넘는지 등을 특징으로 사용합니다.</p>
+  </section>
+  <section class="detail-section">
+    <p class="eyebrow">02 / CONTEXT</p>
+    <h2>두 번 등장한 학교명, 어디를 가려야 할까?</h2>
+    <figure class="bench-example">
+      <figcaption>가상 예문 · v6 예측</figcaption>
+      <input type="checkbox" id="mask-demo" checked>
+      <label for="mask-demo">가림 결과 보기</label>
+      <p>저는 <span class="original-name">해솔대학교</span><span class="masked-name">[학교]</span>를 졸업했습니다.<br><span class="kept-name">해솔대학교</span>에서 열린 학회에 참석했습니다.</p>
+    </figure>
+    <p>첫 문장의 학교명은 지원자의 학력을 알려 주므로 가립니다. 두 번째 문장에서는 학회가 열린 장소를 나타내므로 그대로 둡니다.</p>
+  </section>
+  <section class="detail-section">
+    <p class="eyebrow">03 / EVALUATION</p>
+    <h2>세 버전의 누락과 오탐 비교</h2>
+    <p>같은 수업용 합성 문서 300개에 가림 대상이 567건 있었습니다. 각 표현의 시작 위치, 끝 위치, 유형을 모두 맞힌 경우만 정답으로 계산했습니다.</p>
+    <div class="result-scroll" role="region" aria-label="모델 버전별 검증 결과" tabindex="0">
+      <table class="result-table">
+        <caption>수업용 검증 세트에서 측정한 결과</caption>
+        <thead><tr><th scope="col">버전</th><th scope="col">정밀도</th><th scope="col">재현율</th><th scope="col">Micro F1</th><th scope="col">누락</th><th scope="col">오탐</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">v2</th><td>1.0000</td><td>0.9630</td><td>0.9811</td><td>21건</td><td>0건</td></tr>
+          <tr><th scope="row">v6</th><td>0.9877</td><td>0.9894</td><td><strong>0.9885</strong></td><td>6건</td><td>7건</td></tr>
+          <tr><th scope="row">v7</th><td>0.9791</td><td>0.9894</td><td>0.9842</td><td>6건</td><td>12건</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <article class="detail-block">
+      <h3>학교 약칭을 보완한 v6</h3>
+      <p>v2에서 놓친 21건 중 13건은 학교 약칭이었습니다. v6에서는 약칭 누락이 4건, 전체 누락이 6건으로 줄었습니다. 다만 타인의 이름까지 가린 오탐이 7건 생겼습니다.</p>
+    </article>
+    <article class="detail-block">
+      <h3>이름 후보를 더 찾은 v7</h3>
+      <p>추가로 가린 5건은 모두 타인의 이름이었습니다. 놓친 이름을 더 찾지 못해 재현율은 그대로였고 정밀도는 낮아졌습니다.</p>
+    </article>
+  </section>
+  <section class="detail-section">
+    <p class="eyebrow">04 / REFLECTION</p>
+    <h2>F1이 가장 높은 모델은 문맥도 가장 잘 구분했을까?</h2>
+    <p>세 버전 중 v6의 F1이 가장 높았습니다. 그런데 문맥에 따라 정답이 달라지는 문서 40쌍을 따로 살펴보니, 두 문서를 모두 맞힌 경우는 v2가 36쌍, v6이 33쌍이었습니다.</p>
+    <p>이 비교를 통해 전체 점수와 함께 모델이 구분해야 하는 상황을 정하고, 그 상황에서 예측이 어떻게 달라지는지 직접 확인하는 일이 중요하다는 점을 배웠습니다.</p>
+  </section>
+</main><footer class="site-footer"><div class="wrap footer"><a href="index.html#projects" target="_top">← 모든 프로젝트</a><a href="#top">Back to top ↑</a></div></footer></body></html>
